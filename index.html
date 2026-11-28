@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEEBOY | Beyond Phone Repairs - Dugbe, Ibadan</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            950: '#0B1120', // Midnight Navy
+                            900: '#111827', // Deep Slate Navy
+                            800: '#1F2937',
+                            700: '#374151',
+                        },
+                        electric: {
+                            500: '#2563EB', // Tailored Brand Blue
+                            600: '#1D4ED8',
+                            400: '#60A5FA',
+                        },
+                        ice: '#93C5FD',
+                        softgrey: '#9CA3AF'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Editorial Premium Card & Panel Style - Replacing Neon AI Glass */
+        .premium-card {
+            background: #111827;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
+        }
+
+        .premium-card:hover {
+            border-color: rgba(37, 99, 235, 0.4);
+        }
+
+        .premium-input {
+            background: #0B1120;
+            border: 1px solid #374151;
+            color: #ffffff;
+        }
+
+        .premium-input:focus {
+            border-color: #2563EB;
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+            outline: none;
+        }
+
+        /* Clean Background Grid */
+        .bg-grid-pattern {
+            background-size: 32px 32px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        }
+
+        /* Hide Scrollbar */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-navy-950 text-slate-100 font-sans min-h-screen flex flex-col antialiased bg-grid-pattern relative selection:bg-electric-500 selection:text-white">
+
+    <!-- GLOBAL TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-container" class="fixed top-24 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- NAVIGATION HEADER -->
+    <header class="sticky top-0 z-40 w-full bg-navy-950/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- LOGO AREA -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('home')">
+                    <div class="w-10 h-10 rounded-lg bg-electric-500 flex items-center justify-center shadow-md border border-white/10">
+                        <i class="fa-solid fa-microchip text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-black tracking-wider text-white">TEEBOY</span>
+                        <p class="text-[9px] uppercase tracking-widest text-electric-400 font-bold -mt-1">Beyond Phone Repairs</p>
+                    </div>
+                </div>
+
+                <!-- DESKTOP NAVIGATION LINKS -->
+                <nav class="hidden md:flex items-center space-x-1 lg:space-x-2 bg-navy-900/80 py-1.5 px-3 rounded-xl border border-white/10">
+                    <button onclick="navigateTo('home')" class="nav-btn text-slate-300 hover:text-white hover:bg-white/5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all" data-view="home">Home</button>
+                    <button onclick="navigateTo('services')" class="nav-btn text-slate-300 hover:text-white hover:bg-white/5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all" data-view="services">Services</button>
+                    <button onclick="navigateTo('shop')" class="nav-btn text-slate-300 hover:text-white hover:bg-white/5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all" data-view="shop">Shop</button>
+                    <button onclick="navigateTo('tracking')" class="nav-btn text-slate-300 hover:text-white hover:bg-white/5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all" data-view="tracking">Tracking</button>
+                    <button onclick="navigateTo('about')" class="nav-btn text-slate-300 hover:text-white hover:bg-white/5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all" data-view="about">About</button>
+                    <button onclick="navigateTo('contact')" class="nav-btn text-slate-300 hover:text-white hover:bg-white/5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all" data-view="contact">Contact</button>
+                </nav>
+
+                <!-- RIGHT HEADER ACTIONS -->
+                <div class="flex items-center gap-3">
+                    <!-- Global Search Button -->
+                    <button onclick="toggleQuickSearch()" class="p-2.5 text-slate-300 hover:text-white rounded-lg hover:bg-white/5 transition-colors" title="Quick Search">
+                        <i class="fa-solid fa-magnifying-glass text-lg"></i>
+                    </button>
+
+                    <!-- Cart Icon with Badge -->
+                    <button onclick="navigateTo('cart')" class="relative p-2.5 text-slate-300 hover:text-white rounded-lg hover:bg-white/5 transition-colors" title="Cart">
+                        <i class="fa-solid fa-bag-shopping text-lg"></i>
+                        <span id="cart-badge" class="absolute top-1 right-1 w-5 h-5 bg-electric-500 text-white text-xs font-bold rounded-full flex items-center justify-center border border-navy-950 scale-0 transition-transform">0</span>
+                    </button>
+
+                    <!-- Admin Switcher -->
+                    <button onclick="toggleAdminView()" class="hidden lg:flex items-center gap-1.5 text-xs text-softgrey hover:text-white bg-white/5 hover:bg-white/10 px-3 py-2 rounded-lg border border-white/10 transition-all">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span id="admin-toggle-text">Admin</span>
+                    </button>
+
+                    <!-- CTA Button -->
+                    <button onclick="navigateTo('book-repair')" class="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-white bg-electric-500 hover:bg-electric-600 rounded-lg transition-all border border-white/10 shadow-sm">
+                        <i class="fa-solid fa-wrench mr-2"></i> Book Repair
+                    </button>
+
+                    <!-- Mobile Hamburger -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 text-slate-300 hover:text-white">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MOBILE MENU DRAWER -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-900 border-t border-white/10 px-4 pt-3 pb-6 space-y-2">
+            <button onclick="navigateTo('home'); toggleMobileMenu()" class="block w-full text-left px-4 py-2 text-slate-200 hover:bg-white/10 rounded-lg">Home</button>
+            <button onclick="navigateTo('services'); toggleMobileMenu()" class="block w-full text-left px-4 py-2 text-slate-200 hover:bg-white/10 rounded-lg">Services</button>
+            <button onclick="navigateTo('shop'); toggleMobileMenu()" class="block w-full text-left px-4 py-2 text-slate-200 hover:bg-white/10 rounded-lg">Shop</button>
+            <button onclick="navigateTo('tracking'); toggleMobileMenu()" class="block w-full text-left px-4 py-2 text-slate-200 hover:bg-white/10 rounded-lg">Live Tracking</button>
+            <button onclick="navigateTo('about'); toggleMobileMenu()" class="block w-full text-left px-4 py-2 text-slate-200 hover:bg-white/10 rounded-lg">About TEEBOY</button>
+            <button onclick="navigateTo('contact'); toggleMobileMenu()" class="block w-full text-left px-4 py-2 text-slate-200 hover:bg-white/10 rounded-lg">Contact Us</button>
+            <div class="pt-2 border-t border-white/10 flex flex-col gap-2">
+                <button onclick="navigateTo('book-repair'); toggleMobileMenu()" class="w-full py-2.5 bg-electric-500 hover:bg-electric-600 text-white font-semibold rounded-lg text-center shadow">
+                    Book a Repair Now
+                </button>
+                <button id="mobile-admin-btn" onclick="toggleAdminView(); toggleMobileMenu()" class="w-full py-2 bg-white/10 text-slate-300 rounded-lg text-center text-sm">
+                    Admin Portal Mode
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- SEARCH OVERLAY MODAL -->
+    <div id="search-modal" class="hidden fixed inset-0 z-50 bg-navy-950/90 backdrop-blur-md flex items-start justify-center pt-24 px-4">
+        <div class="w-full max-w-2xl bg-navy-900 border border-white/15 rounded-2xl shadow-2xl p-6 relative">
+            <button onclick="toggleQuickSearch()" class="absolute top-4 right-4 text-slate-400 hover:text-white">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <h3 class="text-lg font-bold text-white mb-4">Search TEEBOY Products & Services</h3>
+            <div class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-slate-400"></i>
+                <input type="text" id="global-search-input" onkeyup="handleGlobalSearch(event)" placeholder="Search iPhone, Samsung screen repair, diagnostics..." class="w-full pl-11 pr-4 py-3 premium-input rounded-xl text-white placeholder-slate-400">
+            </div>
+            <div id="search-results" class="mt-4 max-h-80 overflow-y-auto space-y-2">
+                <p class="text-xs text-softgrey italic">Type to begin searching catalog and engineering services...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN DYNAMIC CONTENT CONTAINER (SPA VIEWS) -->
+    <main id="app-viewport" class="flex-grow">
+
+        <!-- VIEW 1: HOME PAGE -->
+        <section id="view-home" class="view-section">
+            <!-- HERO SECTION -->
+            <div class="relative overflow-hidden py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-electric-500/10 border border-electric-500/30 text-electric-400 text-xs font-semibold uppercase tracking-wider">
+                            <span class="w-2 h-2 rounded-full bg-electric-500"></span> Dugbe, Ibadan's Premier Engineering Hub
+                        </div>
+                        <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white leading-tight">
+                            BEYOND PHONE <span class="text-electric-400">REPAIRS.</span>
+                        </h1>
+                        <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+                            Experience professional mobile phone engineering, board-level micro-soldering, premium smartphone retail, and certified device diagnostics at TEEBOY Ibadan.
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                            <button onclick="navigateTo('book-repair')" class="w-full sm:w-auto px-8 py-3.5 bg-electric-500 hover:bg-electric-600 text-white font-bold rounded-xl shadow border border-white/10 transition-all text-center">
+                                <i class="fa-solid fa-wrench mr-2"></i> Book a Repair
+                            </button>
+                            <button onclick="navigateTo('shop')" class="w-full sm:w-auto px-8 py-3.5 bg-navy-900 hover:bg-white/10 text-white font-bold rounded-xl border border-white/15 transition-all text-center">
+                                <i class="fa-solid fa-store mr-2"></i> Explore Our Shop
+                            </button>
+                        </div>
+                        
+                        <!-- Trust Badges -->
+                        <div class="pt-8 border-t border-white/10 grid grid-cols-3 gap-4 text-center lg:text-left">
+                            <div>
+                                <h4 class="text-2xl font-black text-white">99.8%</h4>
+                                <p class="text-xs text-softgrey">Repair Success</p>
+                            </div>
+                            <div>
+                                <h4 class="text-2xl font-black text-white">Same-Day</h4>
+                                <p class="text-xs text-softgrey">Screen Swap</p>
+                            </div>
+                            <div>
+                                <h4 class="text-2xl font-black text-white">100%</h4>
+                                <p class="text-xs text-softgrey">Genuine Parts</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hero Visual / Diagnostics Graphic -->
+                    <div class="lg:col-span-5 relative">
+                        <div class="premium-card rounded-2xl p-6 border border-white/10 shadow-2xl">
+                            <div class="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-3 h-3 rounded-full bg-slate-700"></div>
+                                    <div class="w-3 h-3 rounded-full bg-slate-700"></div>
+                                    <div class="w-3 h-3 rounded-full bg-slate-700"></div>
+                                </div>
+                                <span class="text-xs text-electric-400 font-mono">LIVE DIAGNOSTICS ENGINE</span>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div class="p-4 bg-navy-950 rounded-xl border border-white/5 flex items-center gap-4">
+                                    <div class="w-10 h-10 rounded-lg bg-electric-500/10 text-electric-400 flex items-center justify-center text-lg">
+                                        <i class="fa-solid fa-microchip"></i>
+                                    </div>
+                                    <div class="flex-grow">
+                                        <h5 class="text-sm font-semibold text-white">Motherboard IC Repair</h5>
+                                        <p class="text-xs text-softgrey">Board-level trace rebuilding & chipset replacement</p>
+                                    </div>
+                                    <span class="px-2 py-0.5 bg-emerald-500/10 text-emerald-400 text-[10px] font-bold rounded">Active</span>
+                                </div>
+
+                                <div class="p-4 bg-navy-950 rounded-xl border border-white/5 flex items-center gap-4">
+                                    <div class="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center text-lg">
+                                        <i class="fa-solid fa-mobile-screen"></i>
+                                    </div>
+                                    <div class="flex-grow">
+                                        <h5 class="text-sm font-semibold text-white">OLED Calibration</h5>
+                                        <p class="text-xs text-softgrey">TrueTone & Touch IC programming</p>
+                                    </div>
+                                    <span class="px-2 py-0.5 bg-blue-500/10 text-blue-400 text-[10px] font-bold rounded">Ready</span>
+                                </div>
+
+                                <div class="p-4 bg-navy-950 rounded-xl border border-white/5 flex items-center gap-4">
+                                    <div class="w-10 h-10 rounded-lg bg-slate-800 text-ice flex items-center justify-center text-lg">
+                                        <i class="fa-solid fa-battery-full"></i>
+                                    </div>
+                                    <div class="flex-grow">
+                                        <h5 class="text-sm font-semibold text-white">Battery Health Restoration</h5>
+                                        <p class="text-xs text-softgrey">Original BMS swap without warning popups</p>
+                                    </div>
+                                    <span class="px-2 py-0.5 bg-emerald-500/10 text-emerald-400 text-[10px] font-bold rounded">Passed</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 pt-4 border-t border-white/10 flex justify-between items-center text-xs text-softgrey">
+                                <span>Station: Dugbe, Ibadan</span>
+                                <span class="text-electric-400 font-semibold">Engineers Online <i class="fa-solid fa-circle text-[8px] animate-pulse"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CORE SERVICES PREVIEW CARD SECTION -->
+            <div class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <h2 class="text-3xl font-extrabold text-white">Engineering Services</h2>
+                    <p class="text-softgrey mt-2">Precision mobile phone hardware and software solutions backed by high-tech equipment.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Service 1 -->
+                    <div class="premium-card p-6 rounded-xl transition-all duration-200 flex flex-col justify-between group">
+                        <div>
+                            <div class="w-12 h-12 rounded-lg bg-electric-500/10 text-electric-400 flex items-center justify-center text-xl mb-4 group-hover:bg-electric-500 group-hover:text-white transition-all">
+                                <i class="fa-solid fa-mobile-screen-button"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2">Screen Replacement</h3>
+                            <p class="text-softgrey text-xs mb-4 leading-relaxed">Original Super Retina XDR & Dynamic AMOLED screen replacements with warranty.</p>
+                        </div>
+                        <div class="space-y-2 pt-4 border-t border-white/10">
+                            <button onclick="navigateTo('book-repair')" class="w-full py-2 bg-white/5 hover:bg-electric-500 text-slate-200 hover:text-white text-xs font-bold rounded-lg transition-all">Book Screen Repair</button>
+                        </div>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="premium-card p-6 rounded-xl transition-all duration-200 flex flex-col justify-between group">
+                        <div>
+                            <div class="w-12 h-12 rounded-lg bg-electric-500/10 text-electric-400 flex items-center justify-center text-xl mb-4 group-hover:bg-electric-500 group-hover:text-white transition-all">
+                                <i class="fa-solid fa-battery-half"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2">Battery Replacement</h3>
+                            <p class="text-softgrey text-xs mb-4 leading-relaxed">High-capacity original battery swaps for iPhone, Samsung, Tecno, and Android.</p>
+                        </div>
+                        <div class="space-y-2 pt-4 border-t border-white/10">
+                            <button onclick="navigateTo('book-repair')" class="w-full py-2 bg-white/5 hover:bg-electric-500 text-slate-200 hover:text-white text-xs font-bold rounded-lg transition-all">Book Battery Swap</button>
+                        </div>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="premium-card p-6 rounded-xl transition-all duration-200 flex flex-col justify-between group">
+                        <div>
+                            <div class="w-12 h-12 rounded-lg bg-electric-500/10 text-electric-400 flex items-center justify-center text-xl mb-4 group-hover:bg-electric-500 group-hover:text-white transition-all">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2">Software Solutions</h3>
+                            <p class="text-softgrey text-xs mb-4 leading-relaxed">Bootloop fixes, official OS flashing, network unlock, and bricked phone recovery.</p>
+                        </div>
+                        <div class="space-y-2 pt-4 border-t border-white/10">
+                            <button onclick="navigateTo('book-repair')" class="w-full py-2 bg-white/5 hover:bg-electric-500 text-slate-200 hover:text-white text-xs font-bold rounded-lg transition-all">Fix Software Issue</button>
+                        </div>
+                    </div>
+
+                    <!-- Service 4 -->
+                    <div class="premium-card p-6 rounded-xl transition-all duration-200 flex flex-col justify-between group">
+                        <div>
+                            <div class="w-12 h-12 rounded-lg bg-electric-500/10 text-electric-400 flex items-center justify-center text-xl mb-4 group-hover:bg-electric-500 group-hover:text-white transition-all">
+                                <i class="fa-solid fa-stethoscope"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2">Phone Diagnostics</h3>
+                            <p class="text-softgrey text-xs mb-4 leading-relaxed">Comprehensive short-circuit testing, water damage recovery, and hardware audit.</p>
+                        </div>
+                        <div class="space-y-2 pt-4 border-t border-white/10">
+                            <button onclick="navigateTo('book-repair')" class="w-full py-2 bg-white/5 hover:bg-electric-500 text-slate-200 hover:text-white text-xs font-bold rounded-lg transition-all">Request Audit</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FEATURED PRODUCTS PREVIEW HOMEPAGE -->
+            <div class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-4">
+                    <div>
+                        <span class="text-electric-400 text-xs font-bold tracking-widest uppercase">Verified Devices</span>
+                        <h2 class="text-3xl font-extrabold text-white">Featured Smartphones</h2>
+                    </div>
+                    <button onclick="navigateTo('shop')" class="text-electric-400 hover:text-white text-sm font-semibold flex items-center gap-2">
+                        View Full Inventory <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <div id="homepage-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Dynamic Featured Items rendered by JS -->
+                </div>
+            </div>
+
+            <!-- WHY CHOOSE TEEBOY -->
+            <div class="py-16 bg-navy-900 border-y border-white/5">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <h2 class="text-3xl font-extrabold text-white">Why Choose TEEBOY Ibadan?</h2>
+                        <p class="text-softgrey mt-2">Setting the gold standard for mobile electronics engineering in Oyo State.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="premium-card p-6 rounded-xl text-center">
+                            <div class="w-12 h-12 mx-auto rounded-lg bg-electric-500/10 text-electric-400 flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-microchip"></i>
+                            </div>
+                            <h4 class="text-base font-bold text-white mb-2">Master Micro-Engineers</h4>
+                            <p class="text-xs text-softgrey">Board-level hardware schematics diagnostics and precision IC soldering.</p>
+                        </div>
+                        <div class="premium-card p-6 rounded-xl text-center">
+                            <div class="w-12 h-12 mx-auto rounded-lg bg-electric-500/10 text-electric-400 flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <h4 class="text-base font-bold text-white mb-2">Guaranteed OEM Parts</h4>
+                            <p class="text-xs text-softgrey">We use authentic original displays, batteries, and camera components only.</p>
+                        </div>
+                        <div class="premium-card p-6 rounded-xl text-center">
+                            <div class="w-12 h-12 mx-auto rounded-lg bg-electric-500/10 text-electric-400 flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <h4 class="text-base font-bold text-white mb-2">Express Turnaround</h4>
+                            <p class="text-xs text-softgrey">Most screen swaps and battery replacements are completed in under 45 minutes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: SERVICES PAGE -->
+        <section id="view-services" class="view-section hidden py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-electric-400 text-xs font-bold uppercase tracking-widest">Complete Breakdown</span>
+                <h1 class="text-4xl font-extrabold text-white mt-2">Hardware & Software Engineering</h1>
+                <p class="text-softgrey mt-3">From simple component replacements to advanced motherboard CPU & memory reballing in Dugbe, Ibadan.</p>
+            </div>
+
+            <!-- Hardware Breakdown -->
+            <div class="mb-16">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-lg bg-electric-500 flex items-center justify-center text-white font-bold text-lg">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-white">Mobile Phone Hardware Engineering</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="premium-card p-5 rounded-xl">
+                        <h4 class="font-bold text-white text-base mb-2"><i class="fa-solid fa-mobile-screen text-electric-400 mr-2"></i>Screen & Glass Repairs</h4>
+                        <p class="text-xs text-softgrey leading-relaxed">Fix broken glass, unresponsive touch digitizers, OLED black spots, and lines on display across all flagship smartphones.</p>
+                    </div>
+                    <div class="premium-card p-5 rounded-xl">
+                        <h4 class="font-bold text-white text-base mb-2"><i class="fa-solid fa-battery-three-quarters text-electric-400 mr-2"></i>Battery & Power Systems</h4>
+                        <p class="text-xs text-softgrey leading-relaxed">Battery drain diagnostics, fast drain repair, non-charging port logic replacements, and wireless charging coil fixes.</p>
+                    </div>
+                    <div class="premium-card p-5 rounded-xl">
+                        <h4 class="font-bold text-white text-base mb-2"><i class="fa-solid fa-plug-circle-bolt text-electric-400 mr-2"></i>Charging Port & Type-C</h4>
+                        <p class="text-xs text-softgrey leading-relaxed">Replace loose lightning connectors, bent Type-C ports, and moisture detection error resets.</p>
+                    </div>
+                    <div class="premium-card p-5 rounded-xl">
+                        <h4 class="font-bold text-white text-base mb-2"><i class="fa-solid fa-microchip text-electric-400 mr-2"></i>Motherboard & Chipsets</h4>
+                        <p class="text-xs text-softgrey leading-relaxed">Short circuit identification, audio IC repair, baseband repair (No Service error), and power IC replacement.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Software Breakdown -->
+            <div class="mb-12">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-lg bg-slate-800 text-white flex items-center justify-center font-bold text-lg border border-white/10">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-white">Mobile Phone Software Engineering</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="premium-card p-6 rounded-xl">
+                        <h4 class="font-bold text-white text-base mb-2"><i class="fa-solid fa-rotate text-electric-400 mr-2"></i>Bootloop & OS Flashing</h4>
+                        <p class="text-xs text-softgrey leading-relaxed">Resolve stuck Apple logo, infinite reboot loops, corrupt Android OS firmware, and software system updates.</p>
+                    </div>
+                    <div class="premium-card p-6 rounded-xl">
+                        <h4 class="font-bold text-white text-base mb-2"><i class="fa-solid fa-unlock text-electric-400 mr-2"></i>Diagnostics & Unlocking</h4>
+                        <p class="text-xs text-softgrey leading-relaxed">Network carrier unlocks, official factory resetting, forgotten passcode recovery, and deep diagnostic reports.</p>
+                    </div>
+                    <div class="premium-card p-6 rounded-xl">
+                        <h4 class="font-bold text-white text-base mb-2"><i class="fa-solid fa-database text-electric-400 mr-2"></i>Data Recovery Solutions</h4>
+                        <p class="text-xs text-softgrey leading-relaxed">Extract photos, contacts, and documents from liquid-damaged or unbootable devices safely.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center pt-8 border-t border-white/10">
+                <button onclick="navigateTo('book-repair')" class="px-8 py-3.5 bg-electric-500 hover:bg-electric-600 text-white font-bold rounded-xl shadow transition-all">
+                    Book Service Appointment Now
+                </button>
+            </div>
+        </section>
+
+        <!-- VIEW 3: SHOP PAGE -->
+        <section id="view-shop" class="view-section hidden py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+                <div>
+                    <h1 class="text-3xl font-extrabold text-white">TEEBOY Smartphone Store</h1>
+                    <p class="text-softgrey text-xs mt-1">Authentic iPhones, Samsung & Android Devices with Dugbe Warranty.</p>
+                </div>
+                <!-- Filter Bar -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterShop('all')" class="shop-filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-electric-500 text-white" data-brand="all">All</button>
+                    <button onclick="filterShop('Apple')" class="shop-filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-white/5 hover:bg-white/10 text-slate-300" data-brand="Apple">Apple</button>
+                    <button onclick="filterShop('Samsung')" class="shop-filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-white/5 hover:bg-white/10 text-slate-300" data-brand="Samsung">Samsung</button>
+                    <button onclick="filterShop('Tecno')" class="shop-filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-white/5 hover:bg-white/10 text-slate-300" data-brand="Tecno">Tecno</button>
+                    <button onclick="filterShop('Infinix')" class="shop-filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-white/5 hover:bg-white/10 text-slate-300" data-brand="Infinix">Infinix</button>
+                </div>
+            </div>
+
+            <!-- SHOP GRID -->
+            <div id="full-shop-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Dynamically Rendered -->
+            </div>
+        </section>
+
+        <!-- VIEW 4: PRODUCT DETAILS MODAL/VIEW -->
+        <div id="product-detail-modal" class="hidden fixed inset-0 z-50 bg-navy-950/90 backdrop-blur-md flex items-center justify-center p-4">
+            <div class="w-full max-w-3xl bg-navy-900 border border-white/15 rounded-2xl p-6 sm:p-8 relative shadow-2xl">
+                <button onclick="closeProductModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 text-slate-300 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+                
+                <div id="modal-product-content" class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <!-- Dynamic Modal Inner HTML -->
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 5: REPAIR BOOKING FORM -->
+        <section id="view-book-repair" class="view-section hidden py-12 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="premium-card p-6 sm:p-10 rounded-2xl border border-white/15 shadow-2xl">
+                <div class="text-center max-w-xl mx-auto mb-8">
+                    <div class="w-12 h-12 bg-electric-500/10 text-electric-400 rounded-xl flex items-center justify-center text-xl mx-auto mb-3 border border-electric-500/20">
+                        <i class="fa-solid fa-wrench"></i>
+                    </div>
+                    <h1 class="text-3xl font-extrabold text-white">Book Device Repair</h1>
+                    <p class="text-softgrey text-xs mt-1">Schedule an engineering session at our Dugbe shop or request pickup in Ibadan.</p>
+                </div>
+
+                <form id="repair-booking-form" onsubmit="submitRepairBooking(event)" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Customer Name *</label>
+                            <input type="text" id="book-name" required placeholder="e.g. Adebayo Olawale" class="w-full px-4 py-3 premium-input rounded-xl text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Phone Number *</label>
+                            <input type="tel" id="book-phone" required placeholder="e.g.09127612885" class="w-full px-4 py-3 premium-input rounded-xl text-xs">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Device Brand *</label>
+                            <select id="book-brand" required class="w-full px-4 py-3 premium-input rounded-xl text-xs bg-navy-950">
+                                <option value="">Select Brand</option>
+                                <option value="Apple (iPhone)">Apple (iPhone)</option>
+                                <option value="Samsung">Samsung</option>
+                                <option value="Tecno">Tecno</option>
+                                <option value="Infinix">Infinix</option>
+                                <option value="Xiaomi / Redmi">Xiaomi / Redmi</option>
+                                <option value="Other Android">Other Android Device</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Device Model *</label>
+                            <input type="text" id="book-model" required placeholder="e.g. iPhone 13 Pro Max or Galaxy S22" class="w-full px-4 py-3 premium-input rounded-xl text-xs">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Repair Category *</label>
+                            <select id="book-category" required class="w-full px-4 py-3 premium-input rounded-xl text-xs bg-navy-950">
+                                <option value="">Select Category</option>
+                                <option value="Screen / Display Replacement">Screen / Display Replacement</option>
+                                <option value="Battery Replacement">Battery Replacement</option>
+                                <option value="Charging Port / Power IC">Charging Port / Power IC</option>
+                                <option value="Motherboard Micro-Soldering">Motherboard Micro-Soldering</option>
+                                <option value="Software / Bootloop Fix">Software / Bootloop Fix</option>
+                                <option value="Water Damage Restoration">Water Damage Restoration</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Preferred Date *</label>
+                            <input type="date" id="book-date" required class="w-full px-4 py-3 premium-input rounded-xl text-xs">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Description of Issue *</label>
+                        <textarea id="book-description" rows="3" required placeholder="Describe what happened to the device..." class="w-full px-4 py-3 premium-input rounded-xl text-xs"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Upload Device Photo (Damaged Phone Image)</label>
+                        <input type="file" id="book-image" accept="image/*" class="w-full text-xs text-softgrey file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-white/10 file:text-slate-200 hover:file:bg-electric-500 hover:file:text-white cursor-pointer">
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 bg-electric-500 hover:bg-electric-600 text-white font-bold rounded-xl shadow text-sm transition-all">
+                        Confirm & Generate Repair Reference ID
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- VIEW 6: SHOPPING CART & CHECKOUT PAGE -->
+        <section id="view-cart" class="view-section hidden py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 class="text-3xl font-extrabold text-white mb-8">Shopping Cart & Checkout</h1>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Cart Items List -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div id="cart-items-container" class="space-y-4">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Order Checkout Form -->
+                <div class="lg:col-span-5">
+                    <div class="premium-card p-6 rounded-2xl border border-white/10 space-y-6">
+                        <h3 class="text-xl font-bold text-white border-b border-white/10 pb-4">Order Summary</h3>
+
+                        <div class="space-y-2 text-xs">
+                            <div class="flex justify-between text-softgrey">
+                                <span>Subtotal</span>
+                                <span id="cart-subtotal" class="font-bold text-white">₦0</span>
+                            </div>
+                            <div class="flex justify-between text-softgrey">
+                                <span>Delivery Fee (Ibadan & Nationwide)</span>
+                                <span id="cart-shipping" class="font-bold text-white">₦2,500</span>
+                            </div>
+                            <div class="flex justify-between text-base font-extrabold text-white pt-3 border-t border-white/10">
+                                <span>Total</span>
+                                <span id="cart-total" class="text-electric-400">₦2,500</span>
+                            </div>
+                        </div>
+
+                        <!-- Delivery Info Form -->
+                        <form id="checkout-form" onsubmit="processCheckout(event)" class="space-y-4 pt-4 border-t border-white/10">
+                            <h4 class="text-xs font-bold text-white uppercase tracking-wider">Delivery Details</h4>
+                            <input type="text" id="checkout-name" required placeholder="Full Name" class="w-full px-3 py-2.5 premium-input rounded-xl text-xs">
+                            <input type="tel" id="checkout-phone" required placeholder="Phone Number" class="w-full px-3 py-2.5 premium-input rounded-xl text-xs">
+                            <textarea id="checkout-address" required placeholder="Delivery Address in Ibadan or Nigeria..." rows="2" class="w-full px-3 py-2.5 premium-input rounded-xl text-xs"></textarea>
+                            
+                            <div class="pt-2">
+                                <label class="block text-xs font-semibold text-slate-300 mb-2">Payment Gateway Integration</label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <div class="p-3 bg-navy-950 border border-electric-500 rounded-xl text-center cursor-pointer">
+                                        <i class="fa-solid fa-credit-card text-electric-400 text-base mb-1 block"></i>
+                                        <span class="text-[10px] font-bold text-white">Paystack (Demo)</span>
+                                    </div>
+                                    <div class="p-3 bg-navy-950 border border-white/10 rounded-xl text-center cursor-pointer opacity-70">
+                                        <i class="fa-solid fa-money-bill-transfer text-slate-400 text-base mb-1 block"></i>
+                                        <span class="text-[10px] font-bold text-slate-300">Flutterwave</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 bg-electric-500 hover:bg-electric-600 text-white font-bold rounded-xl shadow transition-all text-xs">
+                                Complete Purchase (Demo Order)
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 7: REPAIR & ORDER TRACKING -->
+        <section id="view-tracking" class="view-section hidden py-12 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-8">
+                <h1 class="text-3xl font-extrabold text-white">Live Status Tracker</h1>
+                <p class="text-softgrey text-xs mt-1">Enter your unique Repair Reference (e.g., TEE-REP-84920) or Order ID to view current progress in Dugbe shop.</p>
+            </div>
+
+            <div class="premium-card p-6 rounded-2xl mb-8">
+                <div class="flex gap-2">
+                    <input type="text" id="tracker-input" placeholder="Enter ID e.g., TEE-REP-84920 or TEE-ORD-10293" class="flex-grow px-4 py-3 premium-input rounded-xl text-xs uppercase">
+                    <button onclick="trackLookup()" class="px-6 py-3 bg-electric-500 hover:bg-electric-600 text-white font-bold rounded-xl transition-all text-xs">
+                        Track Now
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tracker Output Area -->
+            <div id="tracker-result" class="premium-card p-8 rounded-2xl hidden space-y-6">
+                <!-- Dynamically Inserted -->
+            </div>
+        </section>
+
+        <!-- VIEW 8: ABOUT US -->
+        <section id="view-about" class="view-section hidden py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5 text-center">
+                    <div class="relative inline-block">
+                        <!-- Owner Profile Placement slot -->
+                        <div class="w-80 h-96 mx-auto rounded-2xl border border-white/15 bg-navy-900 overflow-hidden relative shadow-2xl flex flex-col items-center justify-center">
+                            <img id="owner-profile-preview" src="https://placehold.co/400x500/111827/93C5FD?text=TEEBOY+Owner+Profile%0A/assets/profile/owner-profile.jpg" alt="TEEBOY Founder Profile" class="object-cover w-full h-full">
+                        </div>
+                        <div class="mt-3 inline-block bg-navy-900 px-4 py-1.5 rounded-lg border border-white/10 text-xs font-bold text-electric-400">
+                            Founder & Chief Engineer
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 space-y-6">
+                    <span class="text-electric-400 text-xs font-bold uppercase tracking-widest">Brand Identity</span>
+                    <h1 class="text-4xl font-extrabold text-white">Behind TEEBOY Ibadan</h1>
+                    <p class="text-softgrey text-sm leading-relaxed">
+                        Located at the vibrant commercial center of Dugbe, Ibadan, Oyo State, TEEBOY was founded with a single mission: to deliver uncompromising mobile technology services that go <strong class="text-white">"Beyond Phone Repairs."</strong>
+                    </p>
+                    <p class="text-softgrey text-sm leading-relaxed">
+                        We blend high-grade engineering diagnostics, micro-soldering precision, and high-end original smartphone retail into a seamless customer experience. Whether handling rare motherboard IC shorts or delivering brand new flagship smartphones, TEEBOY stands for reliability and transparency.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-4 pt-4">
+                        <div class="p-4 bg-navy-900 rounded-xl border border-white/10">
+                            <h4 class="text-white font-bold text-sm">Physical Hub</h4>
+                            <p class="text-xs text-softgrey mt-1">Dugbe Commercial District, Ibadan, Oyo State, Nigeria.</p>
+                        </div>
+                        <div class="p-4 bg-navy-900 rounded-xl border border-white/10">
+                            <h4 class="text-white font-bold text-sm">Engineering Philosophy</h4>
+                            <p class="text-xs text-softgrey mt-1">Component-level precision without shortcut fixes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 9: CONTACT US & LOCATION -->
+        <section id="view-contact" class="view-section hidden py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Contact Info & WhatsApp -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <h1 class="text-3xl font-extrabold text-white">Visit TEEBOY Hub</h1>
+                        <p class="text-softgrey text-xs mt-1">Located in Dugbe, Ibadan, Oyo State, Nigeria.</p>
+                    </div>
+
+                    <div class="premium-card p-6 rounded-2xl space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-lg bg-electric-500/10 text-electric-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold text-sm">Shop Address</h4>
+                                <p class="text-xs text-softgrey mt-1">TEEBOY Engineering Complex, Dugbe Commercial Hub, Ibadan, Oyo State, Nigeria.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-lg bg-electric-500/10 text-electric-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold text-sm">Direct Line & WhatsApp</h4>
+                                <p class="text-xs text-softgrey mt-1">TEEBOY (09127612885)</p>
+                            </div>
+                        </div>
+
+                        <div class="pt-2">
+                            <a href="https://wa.me/09127612885?text=Hello%20TEEBOY,%20I%20am%20contacting%20you%20from%20your%20website." target="_blank" class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl flex items-center justify-center gap-2 text-xs shadow transition-all">
+                                <i class="fa-brands fa-whatsapp text-base"></i> Chat Directly on WhatsApp
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Location Canvas -->
+                    <div class="premium-card p-4 rounded-2xl text-center">
+                        <div class="h-44 bg-navy-950 rounded-xl flex flex-col items-center justify-center border border-white/10 relative overflow-hidden">
+                            <i class="fa-solid fa-map-location-dot text-3xl text-electric-500 mb-2"></i>
+                            <span class="text-xs font-bold text-white">DUGBE, IBADAN, OYO STATE</span>
+                            <span class="text-[10px] text-softgrey mt-0.5">Physical Store & Workshop</span>
+                            <a href="https://maps.google.com/?q=Dugbe+Ibadan+Nigeria" target="_blank" class="mt-3 px-3 py-1 bg-white/10 hover:bg-white/20 text-xs text-ice rounded-md">Open Directions <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Contact Form -->
+                <div class="lg:col-span-7">
+                    <div class="premium-card p-8 rounded-2xl border border-white/10">
+                        <h3 class="text-xl font-bold text-white mb-6">Send Message to Engineers</h3>
+                        <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <input type="text" required placeholder="Your Name" class="px-4 py-3 premium-input rounded-xl text-xs">
+                                <input type="email" required placeholder="Email Address" class="px-4 py-3 premium-input rounded-xl text-xs">
+                            </div>
+                            <input type="text" required placeholder="Subject (e.g. Inquiry about iPhone 14 Pro Max screen price)" class="w-full px-4 py-3 premium-input rounded-xl text-xs">
+                            <textarea rows="4" required placeholder="Your message details..." class="w-full px-4 py-3 premium-input rounded-xl text-xs"></textarea>
+                            <button type="submit" class="w-full py-3.5 bg-electric-500 hover:bg-electric-600 text-white font-bold rounded-xl shadow transition-all text-xs">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 10: ADMIN DASHBOARD INTERFACE (PROTECTED) -->
+        <section id="view-admin" class="view-section hidden py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 pb-4 border-b border-white/10 gap-4">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                        <h1 class="text-3xl font-extrabold text-white">TEEBOY Admin Portal</h1>
+                    </div>
+                    <p class="text-softgrey text-xs mt-1">Management Hub for Dugbe Shop Inventory, Device Media, Repairs, and Orders.</p>
+                </div>
+                <div class="flex gap-3">
+                    <button onclick="openAddProductModal()" class="px-4 py-2 bg-electric-500 hover:bg-electric-600 text-white text-xs font-bold rounded-xl shadow flex items-center gap-2">
+                        <i class="fa-solid fa-plus"></i> Add Product & Phone Image
+                    </button>
+                    <button onclick="toggleAdminView()" class="px-4 py-2 bg-white/10 hover:bg-white/20 text-slate-300 text-xs font-bold rounded-xl">
+                        Exit Admin Portal
+                    </button>
+                </div>
+            </div>
+
+            <!-- Admin Stats Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+                <div class="premium-card p-5 rounded-xl">
+                    <span class="text-xs text-softgrey">Active Repair Bookings</span>
+                    <h3 id="admin-stat-bookings" class="text-2xl font-black text-white mt-1">3</h3>
+                    <span class="text-[10px] text-electric-400 mt-2 block">Dugbe Workshop</span>
+                </div>
+                <div class="premium-card p-5 rounded-xl">
+                    <span class="text-xs text-softgrey">Store Products</span>
+                    <h3 id="admin-stat-products" class="text-2xl font-black text-white mt-1">8</h3>
+                    <span class="text-[10px] text-emerald-400 mt-2 block">In Stock</span>
+                </div>
+                <div class="premium-card p-5 rounded-xl">
+                    <span class="text-xs text-softgrey">Pending Orders</span>
+                    <h3 id="admin-stat-orders" class="text-2xl font-black text-white mt-1">2</h3>
+                    <span class="text-[10px] text-amber-400 mt-2 block">Awaiting Dispatch</span>
+                </div>
+                <div class="premium-card p-5 rounded-xl">
+                    <span class="text-xs text-softgrey">Est. Revenue (NGN)</span>
+                    <h3 id="admin-stat-revenue" class="text-2xl font-black text-white mt-1">₦4,250,000</h3>
+                    <span class="text-[10px] text-ice mt-2 block">Current Month</span>
+                </div>
+            </div>
+
+            <!-- Admin Tabs -->
+            <div class="space-y-8">
+                <!-- Manage Repairs Table -->
+                <div class="premium-card p-6 rounded-2xl">
+                    <h3 class="text-lg font-bold text-white mb-4">Repair Bookings Manager</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-navy-950 text-softgrey uppercase border-b border-white/10">
+                                <tr>
+                                    <th class="p-3">Ref ID</th>
+                                    <th class="p-3">Customer</th>
+                                    <th class="p-3">Device</th>
+                                    <th class="p-3">Issue</th>
+                                    <th class="p-3">Status</th>
+                                    <th class="p-3">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-repairs-tbody" class="divide-y divide-white/5 text-slate-300">
+                                <!-- Dynamic JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Manage Products Table -->
+                <div class="premium-card p-6 rounded-2xl">
+                    <h3 class="text-lg font-bold text-white mb-4">Product Inventory & Phone Image Manager</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-navy-950 text-softgrey uppercase border-b border-white/10">
+                                <tr>
+                                    <th class="p-3">Phone Photo</th>
+                                    <th class="p-3">Product Name</th>
+                                    <th class="p-3">Brand</th>
+                                    <th class="p-3">Price (₦)</th>
+                                    <th class="p-3">Stock</th>
+                                    <th class="p-3">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-products-tbody" class="divide-y divide-white/5 text-slate-300">
+                                <!-- Dynamic JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ADMIN LOGIN SECURITY MODAL -->
+    <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-navy-950/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="w-full max-w-sm bg-navy-900 border border-white/15 rounded-2xl p-6 relative shadow-2xl">
+            <button onclick="closeAdminModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 bg-electric-500/10 text-electric-400 rounded-xl flex items-center justify-center text-xl mx-auto mb-3 border border-electric-500/20">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white">Admin Authentication</h3>
+                <p class="text-xs text-softgrey mt-1">Enter password to access TEEBOY Portal</p>
+            </div>
+
+            <form onsubmit="verifyAdminPassword(event)" class="space-y-4">
+                <div>
+                    <input type="password" id="admin-password-input" required placeholder="Enter Admin Password" class="w-full px-4 py-3 premium-input rounded-xl text-xs text-center tracking-widest">
+                </div>
+                <button type="submit" class="w-full py-3 bg-electric-500 hover:bg-electric-600 text-white font-bold rounded-xl text-xs shadow transition-all">
+                    Unlock Dashboard
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ADMIN ADD/EDIT PRODUCT MODAL WITH DYNAMIC IMAGE UPLOAD SLOTS -->
+    <div id="add-product-modal" class="hidden fixed inset-0 z-50 bg-navy-950/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="w-full max-w-lg bg-navy-900 border border-white/15 rounded-2xl p-6 relative shadow-2xl">
+            <button onclick="closeAddProductModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <h3 class="text-lg font-bold text-white mb-1">Add Smartphone to Shop</h3>
+            <p class="text-xs text-softgrey mb-4">Upload phone images from your local device or specify asset path.</p>
+
+            <form onsubmit="saveNewProduct(event)" class="space-y-4">
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-300 uppercase mb-1">Product Name *</label>
+                    <input type="text" id="admin-prod-name" required placeholder="e.g. iPhone 15 Pro Max" class="w-full px-3 py-2.5 premium-input rounded-xl text-xs">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-300 uppercase mb-1">Brand *</label>
+                        <select id="admin-prod-brand" required class="w-full px-3 py-2.5 premium-input rounded-xl text-xs bg-navy-950">
+                            <option value="Apple">Apple</option>
+                            <option value="Samsung">Samsung</option>
+                            <option value="Tecno">Tecno</option>
+                            <option value="Infinix">Infinix</option>
+                            <option value="Android">Android</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-300 uppercase mb-1">Price (₦) *</label>
+                        <input type="number" id="admin-prod-price" required placeholder="e.g. 1450000" class="w-full px-3 py-2.5 premium-input rounded-xl text-xs">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-300 uppercase mb-1">Specifications *</label>
+                    <input type="text" id="admin-prod-specs" required placeholder="e.g. 256GB, Natural Titanium, Dual SIM" class="w-full px-3 py-2.5 premium-input rounded-xl text-xs">
+                </div>
+
+                <!-- Phone Image Upload Slot Area -->
+                <div class="p-3 bg-navy-950 rounded-xl border border-white/10 space-y-3">
+                    <label class="block text-[11px] font-bold text-electric-400 uppercase">Phone Image Source Slot (/assets/products/)</label>
+                    
+                    <div>
+                        <span class="text-[10px] text-softgrey block mb-1">Option A: Upload Image File from computer/phone</span>
+                        <input type="file" id="admin-prod-file" accept="image/*" onchange="handleProductImageFile(event)" class="w-full text-xs text-softgrey file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-electric-500 file:text-white hover:file:bg-electric-600 cursor-pointer">
+                    </div>
+
+                    <div>
+                        <span class="text-[10px] text-softgrey block mb-1">Option B: Image URL or Path</span>
+                        <input type="text" id="admin-prod-img-url" placeholder="e.g. /assets/products/iphone/iphone15pro.jpg" class="w-full px-3 py-2 premium-input rounded-lg text-xs">
+                    </div>
+
+                    <!-- Image Preview Container -->
+                    <div class="flex items-center gap-3 pt-1">
+                        <div class="w-14 h-14 rounded-lg bg-navy-900 border border-white/10 flex items-center justify-center overflow-hidden">
+                            <img id="admin-prod-img-preview" src="https://placehold.co/100x100/111827/93C5FD?text=Phone+Preview" class="object-cover w-full h-full">
+                        </div>
+                        <span class="text-[10px] text-softgrey">Live Preview of selected phone image asset.</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-3 bg-electric-500 hover:bg-electric-600 text-white font-bold rounded-xl text-xs shadow transition-all">
+                    Save Product & Publish Image Slot
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="mt-auto border-t border-white/10 bg-navy-950 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-electric-500 flex items-center justify-center text-white">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <span class="text-xl font-extrabold text-white tracking-wider">TEEBOY</span>
+                </div>
+                <p class="text-xs text-softgrey leading-relaxed">
+                    Beyond Phone Repairs. Premier hardware micro-engineering, software flash solutions, and authentic smartphone sales in Dugbe, Ibadan, Oyo State.
+                </p>
+                <span class="text-[10px] text-electric-400 font-mono">Dugbe Hub, Ibadan</span>
+            </div>
+
+            <div>
+                <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-3">Quick Navigation</h4>
+                <ul class="space-y-2 text-xs text-softgrey">
+                    <li><button onclick="navigateTo('home')" class="hover:text-white">Home</button></li>
+                    <li><button onclick="navigateTo('services')" class="hover:text-white">Engineering Services</button></li>
+                    <li><button onclick="navigateTo('shop')" class="hover:text-white">Smartphone Store</button></li>
+                    <li><button onclick="navigateTo('tracking')" class="hover:text-white">Live Tracking</button></li>
+                    <li><button onclick="navigateTo('about')" class="hover:text-white">About Us</button></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-3">Repair Engineering</h4>
+                <ul class="space-y-2 text-xs text-softgrey">
+                    <li>Screen & Digitizer Replacement</li>
+                    <li>Original Battery Swap</li>
+                    <li>Motherboard IC Micro-soldering</li>
+                    <li>Bootloop & Firmware Restore</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-3">Contact Information</h4>
+                <p class="text-xs text-softgrey">Dugbe Commercial Hub, Ibadan, Oyo State, Nigeria.</p>
+                <p class="text-xs text-softgrey mt-2">Phone:09127612885</p>
+                <div class="flex space-x-3 mt-4 text-slate-400">
+                    <a href="https://wa.me/09127612885" target="_blank" class="hover:text-emerald-400"><i class="fa-brands fa-whatsapp text-lg"></i></a>
+                    <a href="#" class="hover:text-electric-400"><i class="fa-brands fa-instagram text-lg"></i></a>
+                    <a href="#" class="hover:text-blue-400"><i class="fa-brands fa-facebook text-lg"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-6 border-t border-white/5 text-center text-xs text-softgrey flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p>&copy; 2026 TEEBOY. All Rights Reserved. Dugbe, Ibadan, Oyo State, Nigeria.</p>
+            <p class="text-[10px] text-slate-400">Official Brand Slogan: Beyond Phone Repairs.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT APPLICATION ARCHITECTURE -->
+    <script>
+        // GLOBAL STATE STORE
+        const state = {
+            currentView: 'home',
+            isAdmin: false,
+            uploadedTempImg: '',
+            cart: [],
+            products: [
+                { id: '1', name: 'Apple iPhone 15 Pro Max', brand: 'Apple', price: 1450000, specs: '256GB, Natural Titanium, Unlocked', inStock: true, image: 'https://placehold.co/400x400/111827/93C5FD?text=iPhone+15+Pro+Max' },
+                { id: '2', name: 'Samsung Galaxy S24 Ultra', brand: 'Samsung', price: 1380000, specs: '512GB, Titanium Black, Snapdragon 8 Gen 3', inStock: true, image: 'https://placehold.co/400x400/111827/93C5FD?text=Galaxy+S24+Ultra' },
+                { id: '3', name: 'Apple iPhone 13', brand: 'Apple', price: 580000, specs: '128GB, Midnight Blue, Battery Health 100%', inStock: true, image: 'https://placehold.co/400x400/111827/93C5FD?text=iPhone+13' },
+                { id: '4', name: 'Tecno Phantom V Fold', brand: 'Tecno', price: 720000, specs: '512GB, 12GB RAM, 5G Dual Screen', inStock: true, image: 'https://placehold.co/400x400/111827/93C5FD?text=Tecno+Phantom+V' },
+                { id: '5', name: 'Infinix Zero 30 5G', brand: 'Infinix', price: 340000, specs: '256GB, 12GB RAM, 4K 60fps Vlog Cam', inStock: true, image: 'https://placehold.co/400x400/111827/93C5FD?text=Infinix+Zero+30' },
+                { id: '6', name: 'Samsung Galaxy A54 5G', brand: 'Samsung', price: 310000, specs: '128GB, Awesome Lime, Dual SIM', inStock: true, image: 'https://placehold.co/400x400/111827/93C5FD?text=Galaxy+A54' },
+                { id: '7', name: 'Apple iPhone 12 Pro', brand: 'Apple', price: 460000, specs: '128GB, Pacific Blue, Original Housing', inStock: false, image: 'https://placehold.co/400x400/111827/93C5FD?text=iPhone+12+Pro' },
+                { id: '8', name: 'Tecno Camon 30 Premier', brand: 'Tecno', price: 395000, specs: '512GB, Sony IMX890 Camera', inStock: true, image: 'https://placehold.co/400x400/111827/93C5FD?text=Tecno+Camon+30' }
+            ],
+            repairs: [
+                { id: 'TEE-REP-84920', name: 'Tunde Bakare', device: 'iPhone 13 Pro', issue: 'Screen OLED Green Line', status: 'In Diagnostics', date: '2026-11-08' },
+                { id: 'TEE-REP-91024', name: 'Bisi Akande', device: 'Samsung S22', issue: 'Not Charging / IC Repair', status: 'Engineering Work in Progress', date: '2026-11-09' },
+                { id: 'TEE-REP-33012', name: 'Chidi Nwosu', device: 'Tecno Camon 20', issue: 'Battery Drain', status: 'Ready for Pickup at Dugbe Shop', date: '2026-11-10' }
+            ],
+            orders: [
+                { id: 'TEE-ORD-10293', customer: 'Grace Adeyemi', items: 'iPhone 15 Pro Max', total: 1452500, status: 'Processing' }
+            ]
+        };
+
+        // FORMAT CURRENCY IN NAIRA (₦)
+        function formatNaira(num) {
+            return '₦' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+
+        // DYNAMIC FILE IMAGE HANDLER FOR PRODUCT CREATION
+        function handleProductImageFile(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    state.uploadedTempImg = e.target.result;
+                    document.getElementById('admin-prod-img-preview').src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // SPA ROUTER ENGINE
+        function navigateTo(viewId) {
+            state.currentView = viewId;
+            document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+            
+            const target = document.getElementById(`view-${viewId}`);
+            if (target) {
+                target.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Update Active Nav Classes
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.getAttribute('data-view') === viewId) {
+                    btn.classList.add('bg-white/10', 'text-white');
+                    btn.classList.remove('text-slate-300');
+                } else {
+                    btn.classList.remove('bg-white/10', 'text-white');
+                    btn.classList.add('text-slate-300');
+                }
+            });
+        }
+
+        // TOAST NOTIFICATION SYSTEM
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `premium-card px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 text-xs font-semibold pointer-events-auto border ${type === 'success' ? 'border-emerald-500 text-emerald-400' : 'border-electric-500 text-electric-400'} transition-all transform duration-300 translate-x-10`;
+            toast.innerHTML = `<i class="${type === 'success' ? 'fa-solid fa-circle-check' : 'fa-solid fa-circle-info'}"></i> <span>${message}</span>`;
+            
+            container.appendChild(toast);
+            setTimeout(() => toast.classList.remove('translate-x-10'), 10);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-x-10');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // RENDER HOMEPAGE & SHOP PRODUCTS
+        function renderProducts() {
+            const homeGrid = document.getElementById('homepage-products-grid');
+            const shopGrid = document.getElementById('full-shop-grid');
+            
+            const createCard = (p) => `
+                <div class="premium-card rounded-xl p-4 transition-all duration-200 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative overflow-hidden rounded-lg bg-navy-950 mb-3 h-48 flex items-center justify-center border border-white/5">
+                            <img src="${p.image}" alt="${p.name}" class="object-cover h-full w-full group-hover:scale-105 transition-transform duration-300">
+                            <span class="absolute top-2 left-2 px-2 py-0.5 rounded text-[10px] font-bold ${p.inStock ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'bg-red-500/20 text-red-400 border border-red-500/30'}">
+                                ${p.inStock ? 'In Stock' : 'Sold Out'}
+                            </span>
+                        </div>
+                        <span class="text-[10px] uppercase font-bold text-electric-400 tracking-wider">${p.brand}</span>
+                        <h3 class="text-sm font-bold text-white line-clamp-1">${p.name}</h3>
+                        <p class="text-xs text-softgrey mt-1 line-clamp-2">${p.specs}</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between">
+                        <span class="text-sm font-black text-white">${formatNaira(p.price)}</span>
+                        <div class="flex gap-1">
+                            <button onclick="openProductModal('${p.id}')" class="p-2 bg-white/5 hover:bg-white/10 text-slate-300 rounded-lg text-xs" title="View Details">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                            <button onclick="addToCart('${p.id}')" ${!p.inStock ? 'disabled' : ''} class="px-3 py-1.5 bg-electric-500 hover:bg-electric-600 disabled:opacity-40 text-white rounded-lg text-xs font-bold transition-all">
+                                Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            if (homeGrid) homeGrid.innerHTML = state.products.slice(0, 4).map(createCard).join('');
+            if (shopGrid) shopGrid.innerHTML = state.products.map(createCard).join('');
+        }
+
+        // FILTER SHOP PRODUCTS
+        function filterShop(brand) {
+            document.querySelectorAll('.shop-filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-brand') === brand) {
+                    btn.classList.add('bg-electric-500', 'text-white');
+                    btn.classList.remove('bg-white/5', 'text-slate-300');
+                } else {
+                    btn.classList.remove('bg-electric-500', 'text-white');
+                    btn.classList.add('bg-white/5', 'text-slate-300');
+                }
+            });
+
+            const filtered = brand === 'all' ? state.products : state.products.filter(p => p.brand === brand);
+            const shopGrid = document.getElementById('full-shop-grid');
+            shopGrid.innerHTML = filtered.map(p => `
+                <div class="premium-card rounded-xl p-4 transition-all duration-200 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative overflow-hidden rounded-lg bg-navy-950 mb-3 h-48 flex items-center justify-center border border-white/5">
+                            <img src="${p.image}" alt="${p.name}" class="object-cover h-full w-full group-hover:scale-105 transition-transform duration-300">
+                            <span class="absolute top-2 left-2 px-2 py-0.5 rounded text-[10px] font-bold ${p.inStock ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'bg-red-500/20 text-red-400 border border-red-500/30'}">
+                                ${p.inStock ? 'In Stock' : 'Sold Out'}
+                            </span>
+                        </div>
+                        <span class="text-[10px] uppercase font-bold text-electric-400 tracking-wider">${p.brand}</span>
+                        <h3 class="text-sm font-bold text-white line-clamp-1">${p.name}</h3>
+                        <p class="text-xs text-softgrey mt-1 line-clamp-2">${p.specs}</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between">
+                        <span class="text-sm font-black text-white">${formatNaira(p.price)}</span>
+                        <div class="flex gap-1">
+                            <button onclick="openProductModal('${p.id}')" class="p-2 bg-white/5 hover:bg-white/10 text-slate-300 rounded-lg text-xs">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                            <button onclick="addToCart('${p.id}')" ${!p.inStock ? 'disabled' : ''} class="px-3 py-1.5 bg-electric-500 hover:bg-electric-600 disabled:opacity-40 text-white rounded-lg text-xs font-bold">
+                                Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // PRODUCT DETAILS MODAL
+        function openProductModal(id) {
+            const product = state.products.find(p => p.id === id);
+            if (!product) return;
+
+            const modalContent = document.getElementById('modal-product-content');
+            modalContent.innerHTML = `
+                <div class="rounded-xl bg-navy-950 p-4 border border-white/10 flex items-center justify-center h-64 overflow-hidden">
+                    <img src="${product.image}" alt="${product.name}" class="max-h-full max-w-full object-contain">
+                </div>
+                <div class="space-y-4">
+                    <span class="px-2.5 py-1 bg-white/10 text-electric-400 text-xs font-bold rounded-md uppercase">${product.brand}</span>
+                    <h2 class="text-2xl font-extrabold text-white">${product.name}</h2>
+                    <h3 class="text-3xl font-black text-electric-400">${formatNaira(product.price)}</h3>
+                    <p class="text-xs text-softgrey leading-relaxed">${product.specs}</p>
+                    <div class="pt-4 border-t border-white/10 space-y-2">
+                        <p class="text-xs text-slate-300"><i class="fa-solid fa-shield-check text-emerald-400 mr-2"></i>Includes TEEBOY Dugbe Shop Warranty</p>
+                        <p class="text-xs text-slate-300"><i class="fa-solid fa-truck text-blue-400 mr-2"></i>Express Delivery within Ibadan</p>
+                    </div>
+                    <button onclick="addToCart('${product.id}'); closeProductModal();" ${!product.inStock ? 'disabled' : ''} class="w-full py-3 bg-electric-500 hover:bg-electric-600 disabled:opacity-50 text-white font-bold rounded-xl shadow transition-all text-sm">
+                        ${product.inStock ? 'Add to Shopping Cart' : 'Out of Stock'}
+                    </button>
+                </div>
+            `;
+            document.getElementById('product-detail-modal').classList.remove('hidden');
+        }
+
+        function closeProductModal() {
+            document.getElementById('product-detail-modal').classList.add('hidden');
+        }
+
+        // CART MANAGEMENT SYSTEM
+        function addToCart(productId) {
+            const product = state.products.find(p => p.id === productId);
+            if (!product || !product.inStock) return;
+
+            const existing = state.cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                state.cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast(`Added ${product.name} to cart`);
+        }
+
+        function updateCartQty(id, delta) {
+            const item = state.cart.find(i => i.id === id);
+            if (item) {
+                item.qty += delta;
+                if (item.qty <= 0) {
+                    state.cart = state.cart.filter(i => i.id !== id);
+                }
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const totalItems = state.cart.reduce((acc, curr) => acc + curr.qty, 0);
+            
+            badge.innerText = totalItems;
+            badge.style.transform = totalItems > 0 ? 'scale(1)' : 'scale(0)';
+
+            const cartContainer = document.getElementById('cart-items-container');
+            if (state.cart.length === 0) {
+                cartContainer.innerHTML = `
+                    <div class="premium-card p-8 rounded-2xl text-center">
+                        <i class="fa-solid fa-bag-shopping text-3xl text-softgrey mb-3"></i>
+                        <h4 class="text-white font-bold text-base">Your cart is empty</h4>
+                        <p class="text-xs text-softgrey mt-1 mb-4">Browse our catalog to select smartphones.</p>
+                        <button onclick="navigateTo('shop')" class="px-4 py-2 bg-electric-500 text-white text-xs font-bold rounded-xl">Shop Now</button>
+                    </div>
+                `;
+            } else {
+                cartContainer.innerHTML = state.cart.map(item => `
+                    <div class="premium-card p-4 rounded-xl flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-3">
+                            <img src="${item.image}" class="w-12 h-12 object-cover rounded-lg bg-navy-950 border border-white/10">
+                            <div>
+                                <h4 class="text-xs font-bold text-white">${item.name}</h4>
+                                <p class="text-xs text-electric-400 font-bold">${formatNaira(item.price)}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="flex items-center bg-navy-950 rounded-lg border border-white/10">
+                                <button onclick="updateCartQty('${item.id}', -1)" class="px-2.5 py-1 text-slate-300 hover:text-white">-</button>
+                                <span class="px-2 text-xs font-bold text-white">${item.qty}</span>
+                                <button onclick="updateCartQty('${item.id}', 1)" class="px-2.5 py-1 text-slate-300 hover:text-white">+</button>
+                            </div>
+                            <span class="text-xs font-extrabold text-white">${formatNaira(item.price * item.qty)}</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Totals
+            const subtotal = state.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const shipping = state.cart.length > 0 ? 2500 : 0;
+            const total = subtotal + shipping;
+
+            document.getElementById('cart-subtotal').innerText = formatNaira(subtotal);
+            document.getElementById('cart-shipping').innerText = formatNaira(shipping);
+            document.getElementById('cart-total').innerText = formatNaira(total);
+        }
+
+        // CHECKOUT SUBMISSION
+        function processCheckout(e) {
+            e.preventDefault();
+            if (state.cart.length === 0) {
+                showToast('Add products to cart before checking out', 'info');
+                return;
+            }
+
+            const name = document.getElementById('checkout-name').value;
+            const orderId = 'TEE-ORD-' + Math.floor(10000 + Math.random() * 90000);
+            
+            state.orders.push({
+                id: orderId,
+                customer: name,
+                items: state.cart.map(c => c.name).join(', '),
+                total: state.cart.reduce((sum, item) => sum + (item.price * item.qty), 0) + 2500,
+                status: 'Processing'
+            });
+
+            state.cart = [];
+            updateCartUI();
+            
+            showToast(`Order Placed! Reference: ${orderId}`);
+            navigateTo('tracking');
+            document.getElementById('tracker-input').value = orderId;
+            trackLookup();
+            renderAdminData();
+        }
+
+        // SUBMIT REPAIR BOOKING
+        function submitRepairBooking(e) {
+            e.preventDefault();
+            const name = document.getElementById('book-name').value;
+            const brand = document.getElementById('book-brand').value;
+            const model = document.getElementById('book-model').value;
+            const issue = document.getElementById('book-category').value;
+            const date = document.getElementById('book-date').value;
+
+            const refId = 'TEE-REP-' + Math.floor(10000 + Math.random() * 90000);
+
+            state.repairs.unshift({
+                id: refId,
+                name: name,
+                device: `${brand} ${model}`,
+                issue: issue,
+                status: 'Received at Dugbe Hub',
+                date: date
+            });
+
+            showToast(`Repair Booked! ID: ${refId}`);
+            document.getElementById('repair-booking-form').reset();
+            
+            navigateTo('tracking');
+            document.getElementById('tracker-input').value = refId;
+            trackLookup();
+            renderAdminData();
+        }
+
+        // LIVE STATUS TRACKER LOOKUP
+        function trackLookup() {
+            const query = document.getElementById('tracker-input').value.trim().toUpperCase();
+            const resultBox = document.getElementById('tracker-result');
+
+            if (!query) {
+                showToast('Please enter a Reference ID', 'info');
+                return;
+            }
+
+            const repair = state.repairs.find(r => r.id === query);
+            const order = state.orders.find(o => o.id === query);
+
+            resultBox.classList.remove('hidden');
+
+            if (repair) {
+                resultBox.innerHTML = `
+                    <div class="flex justify-between items-start border-b border-white/10 pb-4">
+                        <div>
+                            <span class="px-2.5 py-1 bg-white/10 text-electric-400 text-xs font-bold rounded">Repair Ticket</span>
+                            <h3 class="text-2xl font-extrabold text-white mt-1">${repair.id}</h3>
+                            <p class="text-xs text-softgrey">Customer: ${repair.name} | Device: ${repair.device}</p>
+                        </div>
+                        <span class="px-3 py-1 bg-emerald-500/20 text-emerald-400 font-bold text-xs rounded-full border border-emerald-500/30">${repair.status}</span>
+                    </div>
+
+                    <div class="space-y-4 pt-2">
+                        <h4 class="text-xs font-bold text-white uppercase tracking-wider">Diagnostic Timeline</h4>
+                        <div class="relative pl-6 space-y-4 border-l border-electric-500/40">
+                            <div class="relative">
+                                <span class="absolute -left-[29px] top-0 w-3.5 h-3.5 rounded-full bg-electric-500"></span>
+                                <h5 class="text-xs font-bold text-white">Device Received at Dugbe Shop</h5>
+                                <p class="text-[10px] text-softgrey">Logged into engineering workbench system</p>
+                            </div>
+                            <div class="relative">
+                                <span class="absolute -left-[29px] top-0 w-3.5 h-3.5 rounded-full bg-electric-500"></span>
+                                <h5 class="text-xs font-bold text-white">Issue Category: ${repair.issue}</h5>
+                                <p class="text-[10px] text-softgrey">Under inspection by senior hardware micro-engineer</p>
+                            </div>
+                            <div class="relative">
+                                <span class="absolute -left-[29px] top-0 w-3.5 h-3.5 rounded-full bg-emerald-500"></span>
+                                <h5 class="text-xs font-bold text-emerald-400">Current Status: ${repair.status}</h5>
+                                <p class="text-[10px] text-softgrey">Estimated pickup: Dugbe Engineering Complex, Ibadan.</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (order) {
+                resultBox.innerHTML = `
+                    <div class="flex justify-between items-start border-b border-white/10 pb-4">
+                        <div>
+                            <span class="px-2.5 py-1 bg-white/10 text-blue-400 text-xs font-bold rounded">Store Purchase</span>
+                            <h3 class="text-2xl font-extrabold text-white mt-1">${order.id}</h3>
+                            <p class="text-xs text-softgrey">Customer: ${order.customer}</p>
+                        </div>
+                        <span class="px-3 py-1 bg-blue-500/20 text-blue-400 font-bold text-xs rounded-full border border-blue-500/30">${order.status}</span>
+                    </div>
+                    <div class="space-y-2 pt-2">
+                        <p class="text-xs text-softgrey">Item(s): <strong class="text-white">${order.items}</strong></p>
+                        <p class="text-xs text-softgrey">Total Paid: <strong class="text-electric-400">${formatNaira(order.total)}</strong></p>
+                    </div>
+                `;
+            } else {
+                resultBox.innerHTML = `
+                    <div class="text-center py-4">
+                        <i class="fa-solid fa-circle-exclamation text-amber-400 text-3xl mb-2"></i>
+                        <h4 class="text-white font-bold">No record found for "${query}"</h4>
+                        <p class="text-xs text-softgrey mt-1">Please verify your booking reference ID or contact Dugbe customer support.</p>
+                    </div>
+                `;
+            }
+        }
+
+        // SEARCH ENGINE
+        function toggleQuickSearch() {
+            document.getElementById('search-modal').classList.toggle('hidden');
+        }
+
+        function handleGlobalSearch(e) {
+            const term = e.target.value.toLowerCase().trim();
+            const results = document.getElementById('search-results');
+
+            if (!term) {
+                results.innerHTML = '<p class="text-xs text-softgrey italic">Type to begin searching catalog and engineering services...</p>';
+                return;
+            }
+
+            const matchedProducts = state.products.filter(p => p.name.toLowerCase().includes(term) || p.brand.toLowerCase().includes(term));
+            
+            results.innerHTML = matchedProducts.length === 0 ? '<p class="text-xs text-softgrey">No matching products found.</p>' : 
+                matchedProducts.map(p => `
+                    <div onclick="openProductModal('${p.id}'); toggleQuickSearch();" class="p-3 bg-white/5 hover:bg-white/10 rounded-xl flex justify-between items-center cursor-pointer">
+                        <div>
+                            <h5 class="text-xs font-bold text-white">${p.name}</h5>
+                            <span class="text-[10px] text-softgrey">${p.brand} - ${p.specs}</span>
+                        </div>
+                        <span class="text-xs font-bold text-electric-400">${formatNaira(p.price)}</span>
+                    </div>
+                `).join('');
+        }
+
+        // ADMIN CONTROLS & MANAGEMENT (UPDATED WITH SECURITY)
+        function toggleAdminView() {
+            if (state.isAdmin) {
+                // If already logged in, clicking again logs out
+                state.isAdmin = false;
+                document.getElementById('admin-toggle-text').innerText = 'Admin';
+                navigateTo('home');
+                showToast('Exited Admin Portal', 'info');
+            } else {
+                // If not logged in, show the password modal
+                document.getElementById('admin-login-modal').classList.remove('hidden');
+                document.getElementById('admin-password-input').focus();
+            }
+        }
+
+        function closeAdminModal() {
+            document.getElementById('admin-login-modal').classList.add('hidden');
+            document.getElementById('admin-password-input').value = ''; // Clear input
+        }
+
+        function verifyAdminPassword(e) {
+            e.preventDefault();
+            const password = document.getElementById('admin-password-input').value;
+
+            // 🔐 SET YOUR SECRET PASSWORD HERE
+            const SECRET_PASSWORD = 'Teeboy2026!'; 
+
+            if (password === SECRET_PASSWORD) {
+                state.isAdmin = true;
+                document.getElementById('admin-toggle-text').innerText = 'Exit Admin';
+                
+                closeAdminModal();
+                showToast('Access Granted: Welcome Admin');
+                renderAdminData();
+                navigateTo('admin');
+                
+                // Update mobile menu button text
+                const mobileAdminBtn = document.getElementById('mobile-admin-btn');
+                if (mobileAdminBtn) mobileAdminBtn.innerText = 'Exit Admin Portal';
+                
+            } else {
+                showToast('Access Denied: Incorrect Password', 'info');
+                document.getElementById('admin-password-input').value = '';
+            }
+        }
+
+        function renderAdminData() {
+            // Stats
+            document.getElementById('admin-stat-bookings').innerText = state.repairs.length;
+            document.getElementById('admin-stat-products').innerText = state.products.length;
+            document.getElementById('admin-stat-orders').innerText = state.orders.length;
+
+            // Repairs Table
+            const repairBody = document.getElementById('admin-repairs-tbody');
+            repairBody.innerHTML = state.repairs.map(r => `
+                <tr>
+                    <td class="p-3 font-mono text-electric-400 font-bold">${r.id}</td>
+                    <td class="p-3">${r.name}</td>
+                    <td class="p-3">${r.device}</td>
+                    <td class="p-3">${r.issue}</td>
+                    <td class="p-3">
+                        <select onchange="updateRepairStatus('${r.id}', this.value)" class="bg-navy-950 text-white rounded p-1 text-[10px] border border-white/10">
+                            <option value="${r.status}">${r.status}</option>
+                            <option value="Received at Dugbe Hub">Received at Dugbe Hub</option>
+                            <option value="In Diagnostics">In Diagnostics</option>
+                            <option value="Engineering Work in Progress">Engineering Work in Progress</option>
+                            <option value="Ready for Pickup at Dugbe Shop">Ready for Pickup at Dugbe Shop</option>
+                        </select>
+                    </td>
+                    <td class="p-3">
+                        <button onclick="deleteRepair('${r.id}')" class="text-red-400 hover:text-red-300"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+
+            // Products Table with Phone Image Preview Column
+            const prodBody = document.getElementById('admin-products-tbody');
+            prodBody.innerHTML = state.products.map(p => `
+                <tr>
+                    <td class="p-3">
+                        <img src="${p.image}" class="w-10 h-10 object-cover rounded bg-navy-950 border border-white/10">
+                    </td>
+                    <td class="p-3 font-bold text-white">${p.name}</td>
+                    <td class="p-3">${p.brand}</td>
+                    <td class="p-3">${formatNaira(p.price)}</td>
+                    <td class="p-3">
+                        <button onclick="toggleStock('${p.id}')" class="px-2 py-0.5 rounded text-[10px] ${p.inStock ? 'bg-emerald-500/20 text-emerald-400' : 'bg-red-500/20 text-red-400'}">
+                            ${p.inStock ? 'In Stock' : 'Out'}
+                        </button>
+                    </td>
+                    <td class="p-3">
+                        <button onclick="deleteProduct('${p.id}')" class="text-red-400 hover:text-red-300"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function updateRepairStatus(id, newStatus) {
+            const repair = state.repairs.find(r => r.id === id);
+            if (repair) {
+                repair.status = newStatus;
+                showToast(`Updated ${id} status`);
+            }
+        }
+
+        function deleteRepair(id) {
+            state.repairs = state.repairs.filter(r => r.id !== id);
+            renderAdminData();
+            showToast('Repair ticket removed');
+        }
+
+        function toggleStock(id) {
+            const prod = state.products.find(p => p.id === id);
+            if (prod) {
+                prod.inStock = !prod.inStock;
+                renderAdminData();
+                renderProducts();
+            }
+        }
+
+        function deleteProduct(id) {
+            state.products = state.products.filter(p => p.id !== id);
+            renderAdminData();
+            renderProducts();
+            showToast('Product removed');
+        }
+
+        function openAddProductModal() {
+            state.uploadedTempImg = '';
+            document.getElementById('admin-prod-img-preview').src = 'https://placehold.co/100x100/111827/93C5FD?text=Phone+Preview';
+            document.getElementById('add-product-modal').classList.remove('hidden');
+        }
+
+        function closeAddProductModal() {
+            document.getElementById('add-product-modal').classList.add('hidden');
+        }
+
+        function saveNewProduct(e) {
+            e.preventDefault();
+            const name = document.getElementById('admin-prod-name').value;
+            const brand = document.getElementById('admin-prod-brand').value;
+            const price = parseInt(document.getElementById('admin-prod-price').value);
+            const specs = document.getElementById('admin-prod-specs').value;
+            const urlInput = document.getElementById('admin-prod-img-url').value.trim();
+
+            // Image Priority: Uploaded File > Entered URL > Dynamic Placeholder
+            let finalImage = state.uploadedTempImg || urlInput || `https://placehold.co/400x400/111827/93C5FD?text=${encodeURIComponent(name)}`;
+
+            state.products.unshift({
+                id: Date.now().toString(),
+                name,
+                brand,
+                price,
+                specs,
+                inStock: true,
+                image: finalImage
+            });
+
+            closeAddProductModal();
+            renderAdminData();
+            renderProducts();
+            showToast('New Product & Phone Image Added');
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            showToast('Message sent to TEEBOY Engineers!');
+            e.target.reset();
+        }
+
+        // INITIALIZATION ON LOAD
+        window.onload = function() {
+            renderProducts();
+            updateCartUI();
+            navigateTo('home');
+        };
+    </script>
+</body>
+</html>
